@@ -1,0 +1,45 @@
+# Publishes skat_list.html as the GitHub Pages site on every push to main.
+# The data comes from the committed investments.csv; refresh.sh (run monthly on your
+# own machine) updates that file and pushes, which triggers this workflow.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python skat_list.py
+      - run: python ci_check.py
+      - name: Assemble site
+        run: |
+          mkdir public
+          printf '<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' > public/index.html
+          cat skat_list.html >> public/index.html
+          cp skat_list.csv skat_list.xlsx public/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4

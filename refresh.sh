@@ -1,6 +1,6 @@
 #!/bin/sh
 # Monthly refresh: fetch fresh prices, rebuild the lists, commit investments.csv and push.
-# The push makes GitLab rebuild the Pages site (.gitlab-ci.yml).
+# The push makes GitHub rebuild the Pages site (.github/workflows/pages.yml).
 # Stops without committing if Yahoo refused so much that the result is too thin (ci_check.py).
 set -e
 cd "$(dirname "$0")"
