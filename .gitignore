@@ -2,8 +2,9 @@ __pycache__/
 .venv/
 public/
 
-# Yahoo cache: rebuilt by fetch_investments.py (CI keeps its own copy in the job cache)
+# Caches: rebuilt/downloaded again by fetch_investments.py
 finance.db
+skat_abis_list.xlsx
 
 # Generated from investments.csv by skat_list.py / fetch_investments.py
 skat_list.csv

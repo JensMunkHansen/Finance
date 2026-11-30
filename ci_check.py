@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Used by .gitlab-ci.yml: refuse to publish a page where most funds have no return."""
+"""Used by .gitlab-ci.yml and refresh.sh: refuse to publish a page where most funds have no return."""
 import sys
 
 import pandas as pd
