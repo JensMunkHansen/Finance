@@ -1,0 +1,37 @@
+# Publishes skat_list.html as the project's GitLab Pages site.
+#
+#   push to main          rebuild the page from the committed investments.csv (seconds)
+#   schedule / "Run pipeline" button
+#                         refresh prices from Yahoo first (up to ~2 hours), then rebuild
+#
+# The monthly run needs a schedule: Build > Pipeline schedules > New, cron "0 3 1 * *", branch main.
+
+pages:
+  image: python:3.13-slim
+  timeout: 3h
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "web"
+      variables:
+        REFRESH: "yes"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  cache:
+    key: yahoo
+    paths:
+      - finance.db
+      - .pip
+  variables:
+    PIP_CACHE_DIR: $CI_PROJECT_DIR/.pip
+  script:
+    - pip install -r requirements.txt
+    # Prices older than a week are fetched again; finance.db from the last run supplies the rest.
+    - if [ "$REFRESH" = yes ]; then python fetch_investments.py --max-age 7; fi
+    - python skat_list.py
+    # If Yahoo blocked the run, fail here so the page from last time stays up.
+    - python ci_check.py
+    - mkdir public
+    - printf '<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' > public/index.html
+    - cat skat_list.html >> public/index.html
+    - cp skat_list.csv skat_list.xlsx public/
+  artifacts:
+    paths:
+      - public

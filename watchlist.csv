@@ -1,0 +1,4 @@
+ticker,isin,comment
+EUNL.DE,IE00B4L5Y983,example - replace with your own
+NOVO-B.CO,,example - replace with your own
+QQQ,,example of a ticker that is not in instruments.csv
