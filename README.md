@@ -1,7 +1,9 @@
 # Finance
 
 Screens investments with Yahoo Finance data and publishes the ETFs on SKAT's positive list,
-grouped by focus area: <https://jensmunkhansen.github.io/Finance/>
+grouped by focus area.
+
+**Live page: [jensmunkhansen.github.io/Finance](https://jensmunkhansen.github.io/Finance/)**
 
 ## Setup
 
